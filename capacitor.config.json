@@ -46,11 +46,6 @@
       "backgroundColor": "#FFFFFF",
       "overlaysWebView": false
     },
-    "SystemBars": {
-      "style": "DARK",
-      "insetsHandling": "disable",
-      "initialViewportFitValueHint": "cover"
-    },
     "App": {
       "disableBackButtonHandler": true
     },

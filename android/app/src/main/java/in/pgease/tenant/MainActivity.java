@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.ActivityNotFoundException;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
@@ -15,6 +16,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.CookieManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -69,6 +71,16 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
         policy = new ShellNavigationPolicy(serverUrl);
         downloader = new ShellDownloader(this);
         installShell();
+        WebView shellWeb = web();
+        if (shellWeb != null) {
+            shellWeb.addJavascriptInterface(new Object() {
+                @JavascriptInterface
+                public void setTheme(boolean isDark) {
+                    userDarkOverride = isDark;
+                    runOnUiThread(() -> applyBrandBars());
+                }
+            }, "PGEaseTheme");
+        }
         applyBrandBars();
         installBackHandler();
         // Single source of truth: onboarding is handled exclusively by the web app (OnboardingCarousel.tsx)
@@ -268,17 +280,30 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
         webView.post(this::injectShellScript);
     }
 
+    private volatile Boolean userDarkOverride = null;
+
+    private boolean isNightModeActive() {
+        if (userDarkOverride != null) {
+            return userDarkOverride;
+        }
+        int nightFlags = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        return nightFlags == Configuration.UI_MODE_NIGHT_YES;
+    }
+
     private void applyBrandBars() {
+        boolean isDark = isNightModeActive();
+        int barColor = isDark ? 0xFF111827 : 0xFFFFFFFF;
+        int bgColor = isDark ? 0xFF0B1220 : 0xFFF8FAFC;
         Window window = getWindow();
         WindowCompat.setDecorFitsSystemWindows(window, false);
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-        window.setStatusBarColor(Color.TRANSPARENT);
-        window.setNavigationBarColor(Color.TRANSPARENT);
-        window.setBackgroundDrawable(new ColorDrawable(BRAND));
-        window.getDecorView().setBackgroundColor(BRAND);
+        window.setStatusBarColor(barColor);
+        window.setNavigationBarColor(barColor);
+        window.setBackgroundDrawable(new ColorDrawable(bgColor));
+        window.getDecorView().setBackgroundColor(bgColor);
         WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
-        controller.setAppearanceLightStatusBars(false);
-        controller.setAppearanceLightNavigationBars(false);
+        controller.setAppearanceLightStatusBars(!isDark);
+        controller.setAppearanceLightNavigationBars(!isDark);
     }
 
     private void installBackHandler() {
