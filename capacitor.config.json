@@ -33,17 +33,17 @@
   },
   "plugins": {
     "SplashScreen": {
-      "launchShowDuration": 800,
-      "launchAutoHide": true,
-      "backgroundColor": "#008080",
+      "launchShowDuration": 3000,
+      "launchAutoHide": false,
+      "backgroundColor": "#0F766E",
       "androidScaleType": "CENTER_CROP",
       "showSpinner": false,
       "splashFullScreen": false,
       "splashImmersive": false
     },
     "StatusBar": {
-      "style": "DARK",
-      "backgroundColor": "#008080",
+      "style": "LIGHT",
+      "backgroundColor": "#FFFFFF",
       "overlaysWebView": false
     },
     "SystemBars": {
