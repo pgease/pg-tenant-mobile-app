@@ -284,11 +284,7 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
     private volatile Boolean userDarkOverride = null;
 
     private boolean isNightModeActive() {
-        if (userDarkOverride != null) {
-            return userDarkOverride;
-        }
-        int nightFlags = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        return nightFlags == Configuration.UI_MODE_NIGHT_YES;
+        return Boolean.TRUE.equals(userDarkOverride);
     }
 
     private void applyBrandBars() {
