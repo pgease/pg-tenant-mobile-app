@@ -50,7 +50,7 @@
       "disableBackButtonHandler": true
     },
     "Keyboard": {
-      "resize": "body",
+      "resize": "native",
       "resizeOnFullScreen": true,
       "style": "DARK"
     }
