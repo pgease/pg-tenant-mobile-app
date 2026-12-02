@@ -242,11 +242,12 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
         int index = parent.indexOfChild(webView);
         ViewGroup.LayoutParams params = webView.getLayoutParams();
         parent.removeView(webView);
-        parent.setBackgroundColor(BRAND);
+        int containerBg = isNightModeActive() ? 0xFF0B1220 : Color.WHITE;
+        parent.setBackgroundColor(containerBg);
 
         swipeRefresh = new ShellSwipeRefreshLayout(this, pullAllowed);
         swipeRefresh.setLayoutParams(params);
-        swipeRefresh.setBackgroundColor(BRAND);
+        swipeRefresh.setBackgroundColor(containerBg);
         swipeRefresh.setColorSchemeColors(BRAND);
         swipeRefresh.addView(webView, new ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
@@ -292,17 +293,17 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
 
     private void applyBrandBars() {
         boolean isDark = isNightModeActive();
-        int barColor = isDark ? 0xFF111827 : 0xFFFFFFFF;
-        int bgColor = isDark ? 0xFF0B1220 : 0xFFF8FAFC;
+        int navBarColor = isDark ? 0xFF111827 : 0xFFFFFFFF;
+        int bgColor = isDark ? 0xFF0B1220 : 0xFFFFFFFF;
         Window window = getWindow();
         WindowCompat.setDecorFitsSystemWindows(window, false);
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-        window.setStatusBarColor(barColor);
-        window.setNavigationBarColor(barColor);
+        window.setStatusBarColor(BRAND);
+        window.setNavigationBarColor(navBarColor);
         window.setBackgroundDrawable(new ColorDrawable(bgColor));
         window.getDecorView().setBackgroundColor(bgColor);
         WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
-        controller.setAppearanceLightStatusBars(!isDark);
+        controller.setAppearanceLightStatusBars(false);
         controller.setAppearanceLightNavigationBars(!isDark);
     }
 

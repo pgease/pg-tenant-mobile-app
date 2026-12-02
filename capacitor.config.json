@@ -51,6 +51,7 @@
     },
     "Keyboard": {
       "resize": "body",
+      "resizeOnFullScreen": true,
       "style": "DARK"
     }
   }
