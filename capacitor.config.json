@@ -42,17 +42,21 @@
       "splashImmersive": false
     },
     "StatusBar": {
-      "style": "LIGHT",
-      "backgroundColor": "#FFFFFF",
+      "style": "DARK",
+      "backgroundColor": "#008080",
       "overlaysWebView": false
+    },
+    "SystemBars": {
+      "style": "DARK",
+      "insetsHandling": "disable"
     },
     "App": {
       "disableBackButtonHandler": true
     },
     "Keyboard": {
-      "resize": "none",
+      "resize": "body",
       "resizeOnFullScreen": true,
-      "style": "DARK"
+      "style": "LIGHT"
     }
   }
 }

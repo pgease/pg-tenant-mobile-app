@@ -289,18 +289,20 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
 
     private void applyBrandBars() {
         boolean isDark = isNightModeActive();
-        int navBarColor = isDark ? 0xFF111827 : 0xFFFFFFFF;
         int bgColor = isDark ? 0xFF0B1220 : 0xFFFFFFFF;
         Window window = getWindow();
-        WindowCompat.setDecorFitsSystemWindows(window, false);
+        WindowCompat.setDecorFitsSystemWindows(window, true);
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         window.setStatusBarColor(BRAND);
-        window.setNavigationBarColor(navBarColor);
+        window.setNavigationBarColor(BRAND);
         window.setBackgroundDrawable(new ColorDrawable(bgColor));
         window.getDecorView().setBackgroundColor(bgColor);
+        if (bridge != null && bridge.getWebView() != null) {
+            bridge.getWebView().setBackgroundColor(bgColor);
+        }
         WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
         controller.setAppearanceLightStatusBars(false);
-        controller.setAppearanceLightNavigationBars(!isDark);
+        controller.setAppearanceLightNavigationBars(false);
     }
 
     private void installBackHandler() {
