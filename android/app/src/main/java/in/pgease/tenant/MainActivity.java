@@ -45,6 +45,7 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
 
     private static final String PREFS_NAME = "pgease_tenant_mobile_prefs";
     private static final String KEY_ONBOARDING_SEEN = "has_seen_onboarding_slides";
+    private static final String KEY_DARK_THEME = "is_dark_theme";
     private static final int BRAND = 0xFF008080;
     private static final long EXIT_WINDOW_MS = 2000L;
 
@@ -70,6 +71,8 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
         String serverUrl = getBridge().getConfig().getServerUrl();
         policy = new ShellNavigationPolicy(serverUrl);
         downloader = new ShellDownloader(this);
+        boolean systemDark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        userDarkOverride = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).getBoolean(KEY_DARK_THEME, systemDark);
         installShell();
         WebView shellWeb = web();
         if (shellWeb != null) {
@@ -77,6 +80,10 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
                 @JavascriptInterface
                 public void setTheme(boolean isDark) {
                     userDarkOverride = isDark;
+                    getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+                        .edit()
+                        .putBoolean(KEY_DARK_THEME, isDark)
+                        .apply();
                     runOnUiThread(() -> applyBrandBars());
                 }
             }, "PGEaseTheme");

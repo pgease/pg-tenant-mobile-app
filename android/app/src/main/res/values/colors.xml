@@ -5,4 +5,5 @@
     <color name="colorAccent">#008080</color>
     <color name="brand">#008080</color>
     <color name="brand_dark">#005045</color>
+    <color name="surface_bg">#FFFFFF</color>
 </resources>
