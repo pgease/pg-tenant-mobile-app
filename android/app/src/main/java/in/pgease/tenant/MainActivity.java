@@ -250,11 +250,11 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
         int index = parent.indexOfChild(webView);
         ViewGroup.LayoutParams params = webView.getLayoutParams();
         parent.removeView(webView);
-        parent.setBackgroundColor(containerBg);
+        parent.setBackgroundColor(BRAND);
 
         swipeRefresh = new ShellSwipeRefreshLayout(this, pullAllowed);
         swipeRefresh.setLayoutParams(params);
-        swipeRefresh.setBackgroundColor(containerBg);
+        swipeRefresh.setBackgroundColor(BRAND);
         swipeRefresh.setColorSchemeColors(BRAND);
         swipeRefresh.addView(webView, new ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
@@ -277,6 +277,8 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
             int imeBottom = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
             int bottom = keyboard ? imeBottom : bars.bottom;
             view.setPadding(bars.left, bars.top, bars.right, bottom);
+            int kbBg = isNightModeActive() ? 0xFF0B1220 : Color.WHITE;
+            swipeRefresh.setBackgroundColor(keyboard ? kbBg : BRAND);
             swipeRefresh.setProgressViewOffset(false, bars.top + dp(8), bars.top + dp(72));
             return new WindowInsetsCompat.Builder(insets)
                 .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.NONE)
@@ -297,25 +299,19 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
     private void applyBrandBars() {
         boolean isDark = isNightModeActive();
         int bgColor = isDark ? 0xFF0B1220 : 0xFFFFFFFF;
+        SystemBarStyling.enable(this);
         Window window = getWindow();
-        WindowCompat.setDecorFitsSystemWindows(window, false);
-        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-        window.setStatusBarColor(BRAND);
-        window.setNavigationBarColor(BRAND);
         window.setBackgroundDrawable(new ColorDrawable(bgColor));
         window.getDecorView().setBackgroundColor(bgColor);
         if (swipeRefresh != null) {
-            swipeRefresh.setBackgroundColor(bgColor);
+            swipeRefresh.setBackgroundColor(BRAND);
             if (swipeRefresh.getParent() instanceof View) {
-                ((View) swipeRefresh.getParent()).setBackgroundColor(bgColor);
+                ((View) swipeRefresh.getParent()).setBackgroundColor(BRAND);
             }
         }
         if (bridge != null && bridge.getWebView() != null) {
             bridge.getWebView().setBackgroundColor(bgColor);
         }
-        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
-        controller.setAppearanceLightStatusBars(false);
-        controller.setAppearanceLightNavigationBars(false);
     }
 
     private void installBackHandler() {
