@@ -277,8 +277,7 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
             int imeBottom = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
             int bottom = keyboard ? imeBottom : bars.bottom;
             view.setPadding(bars.left, bars.top, bars.right, bottom);
-            int kbBg = isNightModeActive() ? 0xFF0B1220 : Color.WHITE;
-            swipeRefresh.setBackgroundColor(keyboard ? kbBg : BRAND);
+            swipeRefresh.setBackgroundColor(BRAND);
             swipeRefresh.setProgressViewOffset(false, bars.top + dp(8), bars.top + dp(72));
             return new WindowInsetsCompat.Builder(insets)
                 .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.NONE)
@@ -301,8 +300,8 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
         int bgColor = isDark ? 0xFF0B1220 : 0xFFFFFFFF;
         SystemBarStyling.enable(this);
         Window window = getWindow();
-        window.setBackgroundDrawable(new ColorDrawable(bgColor));
-        window.getDecorView().setBackgroundColor(bgColor);
+        window.setBackgroundDrawable(new ColorDrawable(BRAND));
+        window.getDecorView().setBackgroundColor(BRAND);
         if (swipeRefresh != null) {
             swipeRefresh.setBackgroundColor(BRAND);
             if (swipeRefresh.getParent() instanceof View) {
