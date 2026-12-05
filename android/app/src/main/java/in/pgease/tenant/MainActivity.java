@@ -236,13 +236,13 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
             downloader.enqueue(url, userAgent, contentDisposition, mimeType)
         );
         webView.addJavascriptInterface(new ShellJsBridge(pullAllowed, onAppHost, offline), "PGEaseShell");
-        webView.setBackgroundColor(Color.WHITE);
+        int containerBg = isNightModeActive() ? 0xFF0B1220 : Color.WHITE;
+        webView.setBackgroundColor(containerBg);
 
         ViewGroup parent = (ViewGroup) webView.getParent();
         int index = parent.indexOfChild(webView);
         ViewGroup.LayoutParams params = webView.getLayoutParams();
         parent.removeView(webView);
-        int containerBg = isNightModeActive() ? 0xFF0B1220 : Color.WHITE;
         parent.setBackgroundColor(containerBg);
 
         swipeRefresh = new ShellSwipeRefreshLayout(this, pullAllowed);
@@ -291,12 +291,18 @@ public class MainActivity extends BridgeActivity implements ShellChromeClient.Na
         boolean isDark = isNightModeActive();
         int bgColor = isDark ? 0xFF0B1220 : 0xFFFFFFFF;
         Window window = getWindow();
-        WindowCompat.setDecorFitsSystemWindows(window, true);
+        WindowCompat.setDecorFitsSystemWindows(window, false);
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         window.setStatusBarColor(BRAND);
         window.setNavigationBarColor(BRAND);
         window.setBackgroundDrawable(new ColorDrawable(bgColor));
         window.getDecorView().setBackgroundColor(bgColor);
+        if (swipeRefresh != null) {
+            swipeRefresh.setBackgroundColor(bgColor);
+            if (swipeRefresh.getParent() instanceof View) {
+                ((View) swipeRefresh.getParent()).setBackgroundColor(bgColor);
+            }
+        }
         if (bridge != null && bridge.getWebView() != null) {
             bridge.getWebView().setBackgroundColor(bgColor);
         }
